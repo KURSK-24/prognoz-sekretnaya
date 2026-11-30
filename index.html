@@ -574,7 +574,7 @@ ym(113810737, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
       <div class="prog-card"><div class="pn">03</div><div class="pt"><strong>Ответы на ваши вопросы:</strong> спрашиваете про свою ситуацию, я отвечаю</div></div>
       <div class="prog-card"><div class="pn">04</div><div class="pt"><strong>Живые эфиры</strong> по субботам: разбираем темы, которые выбираете вы, и вопросы по вашим картам</div></div>
       <div class="prog-card"><div class="pn">05</div><div class="pt"><strong>Записи эфиров и практики:</strong> смотрите материалы, размещённые в клубе. Доступ к ним действует при активной подписке и в течение срока их размещения</div></div>
-      <div class="prog-card mark"><div class="pn">✦</div><div class="pt"><strong>В ноябре - синастрия, совместимость партнёров.</strong> В октябре мы разбирали Венеру: деньги, стиль, самооценку и отношения. Эфир про аспекты Венеры прошёл 31 октября, его запись уже в клубе</div></div>
+      <div class="prog-card mark"><div class="pn">✦</div><div class="pt"><strong>В декабре - сезон «Вход в 2027».</strong> Весь месяц готовимся к Новому году вместе: закрываем 2026 по своей карте и смотрим, каким будет ваш 2027. Программа месяца ниже</div></div>
     </div>
 
     <h3 class="reveal" style="margin:34px 0 14px;">Для кого это</h3>
@@ -585,12 +585,17 @@ ym(113810737, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
       <li><span class="bicon">🎓</span>Захотите однажды считать сами - у меня есть обучение, и вы придёте туда уже подготовленной</li>
     </ul>
 
-    <h3 class="reveal" style="margin:34px 0 14px;">Дальше в клубе</h3>
+    <h3 class="reveal" style="margin:34px 0 14px;">Декабрь в клубе: сезон «Вход в 2027»</h3>
     <ul class="bonus-list reveal">
-      <li><span class="bicon">🎄</span>Новогодние практики и карта желаний</li>
-      <li><span class="bicon">📅</span>Прогноз на год</li>
-      <li><span class="bicon">🏮</span>Китайский Новый год</li>
-      <li><span class="bicon">🌑</span>Сезоны затмений</li>
+      <li><span class="bicon">🎄</span><strong>1 декабря, 19:00.</strong> Открытый эфир «Декабрь по дням»: что дорешать до Нового года, что отпустить и что пока не начинать</li>
+      <li><span class="bicon">🔮</span><strong>5 декабря.</strong> Собираем ваши хорарные вопросы: задаёте свой и голосуете, какие разобрать</li>
+      <li><span class="bicon">🌑</span><strong>9 декабря.</strong> Новолуние в Стрельце: как загадать желание</li>
+      <li><span class="bicon">📜</span><strong>12 декабря.</strong> Эфир «Итоги 2026 по своей карте»: что год закрывает именно у вас</li>
+      <li><span class="bicon">💬</span><strong>16 декабря.</strong> Хорарный вечер: разбор ваших вопросов</li>
+      <li><span class="bicon">✨</span><strong>19 декабря.</strong> Эфир «Ваш 2027 по вашей карте» и разбор карт участниц</li>
+      <li><span class="bicon">☀️</span><strong>21 декабря.</strong> Солнцестояние: техника на исполнение желаний</li>
+      <li><span class="bicon">🥂</span><strong>26 декабря.</strong> Новогодняя встреча: гадаем вместе и делаем ритуалы на конец года</li>
+      <li><span class="bicon">🎁</span><strong>Подарок участницам:</strong> 3 бесплатных вопроса нашему хорарному помощнику, как только мы его запустим</li>
     </ul>
   </div>
 </section>
@@ -1068,8 +1073,10 @@ ym(113810737, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     var userSignIdx = sunSignFromDate(bDay, bMonth+1);
     var userSign = SIGNS[userSignIdx];
 
-    var now = new Date();
-    var curYear = now.getFullYear(), curMonth = now.getMonth();
+    // Месяц прогноза по московскому времени. С 25-го числа показываем следующий месяц (правило 01.11: следующий открываем заранее)
+    var msk = new Date(Date.now() + 3*3600*1000);
+    var curYear = msk.getUTCFullYear(), curMonth = msk.getUTCMonth();
+    if (msk.getUTCDate() >= 25){ curMonth += 1; if (curMonth > 11){ curMonth = 0; curYear += 1; } }
 
     document.getElementById('resultTitle').textContent = "Твой прогноз на " + MONTHS_NOM[curMonth] + " " + curYear;
     document.getElementById('resultSub').textContent = userSign + " · дата рождения " + bDay + "." + String(bMonth+1).padStart(2,'0') + "." + bYear;
