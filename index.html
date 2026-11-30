@@ -25,6 +25,30 @@
     --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   }
   *{box-sizing:border-box;}
+  /* ---------- новогодний слой 30.11: снег, рисунки, карточки-свайпы ---------- */
+  .ill{display:block;width:100%;height:auto;margin:22px auto 6px;border-radius:22px;}
+  .ill-sm{max-width:140px;border-radius:0;}
+  .snow{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.5;
+    background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 120px 80px,#fff,transparent),radial-gradient(1.5px 1.5px at 200px 150px,#fff,transparent),radial-gradient(2.5px 2.5px at 300px 40px,#fff,transparent),radial-gradient(1.5px 1.5px at 60px 200px,#fff,transparent),radial-gradient(2px 2px at 260px 250px,#fff,transparent);
+    background-size:320px 300px;animation:snowfall 14s linear infinite;}
+  @keyframes snowfall{from{background-position:0 -300px}to{background-position:40px 300px}}
+  @media (prefers-reduced-motion:reduce){.snow{display:none}}
+  .swipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 14px;margin:16px -20px 0;-webkit-overflow-scrolling:touch;text-align:left;scrollbar-width:none;scroll-padding-left:20px;}
+  .swipe::-webkit-scrollbar{display:none}
+  .swipe .sc{flex:0 0 70%;max-width:240px;scroll-snap-align:start;border-radius:18px;padding:18px 16px;background:var(--panel);border:1px solid var(--line);}
+  .swipe .sc .em{font-size:30px;line-height:1;display:block;margin-bottom:10px;}
+  .swipe .sc .dt{font-family:var(--serif);font-size:22px;color:var(--gold-2);display:block;margin-bottom:6px;}
+  .swipe .sc b{display:block;font-size:16px;margin-bottom:4px;}
+  .swipe .sc .tx{font-size:14px;line-height:1.45;opacity:.85;}
+  .swipe-hint{font-size:12.5px;opacity:.6;margin-top:2px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;}
+  .chips span{border:1px solid var(--gold-2);border-radius:999px;padding:8px 14px;font-size:14px;}
+  .gift-box{border-radius:18px;padding:16px;margin-top:16px;background:rgba(227,180,148,0.12);border:1px solid rgba(227,180,148,0.45);text-align:left;font-size:15px;line-height:1.5;}
+  .sphere-card details.more{margin:6px 0 12px;}
+  .sphere-card details.more summary{cursor:pointer;color:var(--gold-1);font-size:14.5px;list-style:none;}
+  .sphere-card details.more summary::-webkit-details-marker{display:none}
+  .sphere-card details.more[open] summary{margin-bottom:8px;}
+
 
   /* ---------- светлые блоки: слоновая кость, чередуются с синими ---------- */
   .light{
@@ -449,6 +473,7 @@ ym(113810737, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
 
 </head>
 <body>
+<div class="snow" aria-hidden="true"></div>
 
 <svg class="stars" aria-hidden="true" viewBox="0 0 1000 1600" preserveAspectRatio="xMidYMid slice">
   <defs>
@@ -534,6 +559,7 @@ ym(113810737, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
       <h2 id="resultTitle">Ваш прогноз</h2>
       <p class="sub" id="resultSub"></p>
     </div>
+    <svg class="ill" viewBox="0 0 600 220" role="img" aria-label="Зимняя ночь: месяц и звёзды над заснеженными елями"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1230"/><stop offset="1" stop-color="#1b2550"/></linearGradient></defs><rect width="600" height="220" rx="22" fill="url(#sky)"/><g fill="#f5f0ea"><circle cx="70" cy="40" r="1.6"/><circle cx="150" cy="78" r="1.2"/><circle cx="230" cy="30" r="2"/><circle cx="330" cy="62" r="1.3"/><circle cx="410" cy="26" r="1.7"/><circle cx="520" cy="70" r="1.4"/><circle cx="560" cy="34" r="1.1"/><circle cx="270" cy="96" r="1"/></g><path d="M470 44a30 30 0 1 0 22 52a24 24 0 1 1-22-52z" fill="#e3b494"/><path d="M95 52l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#e3b494" opacity=".9"/><path d="M0 190q150-34 300-8t300-6v44H0z" fill="#e9eef7"/><g fill="#22365a"><path d="M90 186l26-70 26 70z"/><path d="M60 196l22-56 22 56z"/><path d="M470 184l30-82 30 82z"/><path d="M520 196l22-56 22 56z"/><path d="M200 192l18-46 18 46z"/></g><g fill="#e9eef7"><path d="M106 140l10-24 10 24-10-5z"/><path d="M486 136l14-34 14 34-14-6z"/></g></svg>
     <div class="sphere-grid" id="sphereGrid"></div>
   </div>
 </section>
@@ -544,7 +570,7 @@ ym(113810737, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
   <div class="frame">
     <div class="bridge reveal">
       <h2>Прогноз на месяц у вас есть. А кто подскажет, когда накроет?</h2>
-      <p>Расчёт показывает главные даты, но жизнь не сверяется с прогнозом. Бывший пишет во вторник, начальник зовёт на разговор в четверг, а в пятницу рука тянется записаться на радикальную стрижку. Общий расчёт на такие дни не отвечает. Для этого у меня есть <a href="#pitch" class="bridge-link bridge-link-strong">СЕКРЕТНАЯ АСТРОЛОГИКА →</a> Там я каждый день рядом</p>
+      <p>Бывший пишет во вторник, начальник зовёт на разговор в четверг. Расчёт на такие дни не ответит, а я отвечу. Для этого есть <a href="#pitch" class="bridge-link bridge-link-strong">СЕКРЕТНАЯ АСТРОЛОГИКА →</a></p>
     </div>
   </div>
 </section>
@@ -563,46 +589,43 @@ ym(113810737, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
       </div>
     </div>
 
-    <div class="section-body reveal" style="text-align:left;">
-      <p>Это место для тех, кто пока не собирается учиться астрологии сам, но хочет понимать, что происходит в жизни и что с этим делать. Считать, разбирать и подсказывать буду я. В открытом канале я пишу общее для всех. Здесь мы работаем с вашими вопросами и вашими картами</p>
+    <div class="section-body reveal">
+      <p>Здесь вместе практикующие астрологи и те, кто ещё ни разу не строил свою карту. Эфиры камерные, с практикой под вас</p>
     </div>
-    <p class="format-line reveal">Что есть только внутри. В открытом канале этого нет</p>
+    <div class="chips reveal"><span>Практикую сама</span><span>Учусь</span><span>Просто люблю астрологию</span></div>
 
-    <div class="program-grid reveal">
-      <div class="prog-card"><div class="pn">01</div><div class="pt"><strong>Прогноз на каждый день:</strong> что сегодня делать, а что лучше отложить</div></div>
-      <div class="prog-card"><div class="pn">02</div><div class="pt"><strong>Практики</strong> для денег, отношений и внешности: что сделать сегодня, чтобы встретить важную дату подготовленной</div></div>
-      <div class="prog-card"><div class="pn">03</div><div class="pt"><strong>Ответы на ваши вопросы:</strong> спрашиваете про свою ситуацию, я отвечаю</div></div>
-      <div class="prog-card"><div class="pn">04</div><div class="pt"><strong>Живые эфиры</strong> по субботам: разбираем темы, которые выбираете вы, и вопросы по вашим картам</div></div>
-      <div class="prog-card"><div class="pn">05</div><div class="pt"><strong>Записи эфиров и практики:</strong> смотрите материалы, размещённые в клубе. Доступ к ним действует при активной подписке и в течение срока их размещения</div></div>
-      <div class="prog-card mark"><div class="pn">✦</div><div class="pt"><strong>В декабре - сезон «Вход в 2027».</strong> Весь месяц готовимся к Новому году вместе: закрываем 2026 по своей карте и смотрим, каким будет ваш 2027. Программа месяца ниже</div></div>
+    <p class="format-line reveal">Что внутри</p>
+    <div class="swipe reveal">
+      <div class="sc"><span class="em">🔮</span><b>Эфир раз в неделю</b><span class="tx">темы выбираете вы, разбираем ваши карты</span></div>
+      <div class="sc"><span class="em">💬</span><b>Ответы на ваши вопросы</b><span class="tx">про вашу ситуацию, а не общий гороскоп</span></div>
+      <div class="sc"><span class="em">🌙</span><b>Практики</b><span class="tx">для денег, отношений и внешности</span></div>
+      <div class="sc"><span class="em">🗓</span><b>Записи весь сезон</b><span class="tx">смотрите, когда удобно</span></div>
     </div>
+    <p class="swipe-hint">листайте вбок →</p>
 
-    <h3 class="reveal" style="margin:34px 0 14px;">Для кого это</h3>
-    <ul class="bonus-list reveal">
-      <li><span class="bicon">🌙</span>Учиться астрологии вы не хотите, а понимать, почему всё идёт именно так, хотите</li>
-      <li><span class="bicon">🔭</span>Вам нужен живой астролог рядом, а не общий гороскоп на всех</li>
-      <li><span class="bicon">💬</span>Вы хотите задавать вопросы и получать ответы, а не гадать по общим текстам</li>
-      <li><span class="bicon">🎓</span>Захотите однажды считать сами - у меня есть обучение, и вы придёте туда уже подготовленной</li>
-    </ul>
-
-    <h3 class="reveal" style="margin:34px 0 14px;">Декабрь в клубе: сезон «Вход в 2027»</h3>
-    <ul class="bonus-list reveal">
-      <li><span class="bicon">🎄</span><strong>1 декабря, 19:00.</strong> Открытый эфир «Декабрь по дням»: что дорешать до Нового года, что отпустить и что пока не начинать</li>
-      <li><span class="bicon">🔮</span><strong>5 декабря.</strong> Собираем ваши хорарные вопросы: задаёте свой и голосуете, какие разобрать</li>
-      <li><span class="bicon">🌑</span><strong>9 декабря.</strong> Новолуние в Стрельце: как загадать желание</li>
-      <li><span class="bicon">📜</span><strong>12 декабря.</strong> Эфир «Итоги 2026 по своей карте»: что год закрывает именно у вас</li>
-      <li><span class="bicon">💬</span><strong>16 декабря.</strong> Хорарный вечер: разбор ваших вопросов</li>
-      <li><span class="bicon">✨</span><strong>19 декабря.</strong> Эфир «Ваш 2027 по вашей карте» и разбор карт участниц</li>
-      <li><span class="bicon">☀️</span><strong>21 декабря.</strong> Солнцестояние: техника на исполнение желаний</li>
-      <li><span class="bicon">🥂</span><strong>26 декабря.</strong> Новогодняя встреча: гадаем вместе и делаем ритуалы на конец года</li>
-      <li><span class="bicon">🎁</span><strong>Подарок участницам:</strong> 3 бесплатных вопроса нашему хорарному помощнику, как только мы его запустим</li>
-    </ul>
+    <svg class="ill" viewBox="0 0 600 200" role="img" aria-label="Новогодние подарки под снегом"><rect width="600" height="200" rx="22" fill="#131a2c"/><g fill="#f5f0ea" opacity=".85"><circle cx="60" cy="30" r="3"/><circle cx="140" cy="60" r="2"/><circle cx="250" cy="22" r="2.5"/><circle cx="380" cy="48" r="2"/><circle cx="470" cy="20" r="3"/><circle cx="545" cy="58" r="2"/><circle cx="320" cy="80" r="1.6"/><circle cx="90" cy="96" r="1.8"/><circle cx="520" cy="104" r="1.6"/></g><rect x="160" y="96" width="120" height="84" rx="6" fill="#c98a68"/><rect x="152" y="80" width="136" height="24" rx="5" fill="#e3b494"/><rect x="212" y="80" width="16" height="100" fill="#f5f0ea"/><path d="M220 80c-30-28-52-8-30 0zM220 80c30-28 52-8 30 0z" fill="none" stroke="#f5f0ea" stroke-width="6" stroke-linecap="round"/><rect x="300" y="120" width="96" height="60" rx="6" fill="#8fb4d9"/><rect x="294" y="108" width="108" height="18" rx="4" fill="#bcd3ea"/><rect x="341" y="108" width="14" height="72" fill="#e3b494"/><rect x="410" y="136" width="56" height="44" rx="5" fill="#e3b494"/><rect x="434" y="136" width="9" height="44" fill="#131a2c" opacity=".5"/><path d="M0 182q300-20 600 0v18H0z" fill="#e9eef7"/></svg>
+    <h3 class="reveal" style="margin:18px 0 4px;">Декабрь: сезон «Вход в 2027»</h3>
+    <p class="reveal" style="font-size:15px;opacity:.85;">Весь месяц готовимся к Новому году вместе</p>
+    <div class="swipe reveal">
+      <div class="sc"><span class="dt">1.12</span><span class="em">🎄</span><b>Открытый эфир 19:00</b><span class="tx">Декабрь по дням: что дорешать, что отпустить</span></div>
+      <div class="sc"><span class="dt">5.12</span><span class="em">🔮</span><b>Ваши хорарные вопросы</b><span class="tx">задаёте свой и голосуете</span></div>
+      <div class="sc"><span class="dt">9.12</span><span class="em">🌑</span><b>Новолуние</b><span class="tx">как загадать желание</span></div>
+      <div class="sc"><span class="dt">12.12</span><span class="em">📜</span><b>Итоги 2026</b><span class="tx">что год закрывает у вас</span></div>
+      <div class="sc"><span class="dt">16.12</span><span class="em">💬</span><b>Хорарный вечер</b><span class="tx">разбор ваших вопросов</span></div>
+      <div class="sc"><span class="dt">19.12</span><span class="em">✨</span><b>Ваш 2027</b><span class="tx">по вашей карте + разбор карт участниц</span></div>
+      <div class="sc"><span class="dt">21.12</span><span class="em">☀️</span><b>Солнцестояние</b><span class="tx">техника на исполнение желаний</span></div>
+      <div class="sc"><span class="dt">26.12</span><span class="em">🥂</span><b>Новогодняя встреча</b><span class="tx">гадаем и делаем ритуалы</span></div>
+    </div>
+    <p class="swipe-hint">листайте вбок →</p>
+    <div class="gift-box reveal">🎁 <b>Подарок участницам:</b> 3 бесплатных вопроса нашему хорарному помощнику, как только мы его запустим</div>
+    <p style="font-size:12px;opacity:.6;margin-top:12px;">Доступ к записям и материалам клуба действует при активной подписке и в течение срока их размещения</p>
   </div>
 </section>
 
 <!-- ============ 6. ЦЕНА ============ -->
 <section class="locked" id="price">
   <div class="frame">
+    <svg class="ill ill-sm" viewBox="0 0 200 200" role="img" aria-label="Ёлочный шар со звёздами"><line x1="100" y1="0" x2="100" y2="40" stroke="#e3b494" stroke-width="3"/><rect x="88" y="38" width="24" height="16" rx="3" fill="#e3b494"/><circle cx="100" cy="122" r="68" fill="#1b2550"/><circle cx="100" cy="122" r="68" fill="none" stroke="#e3b494" stroke-width="3"/><g fill="#f5f0ea"><circle cx="72" cy="100" r="2.4"/><circle cx="118" cy="92" r="2"/><circle cx="132" cy="138" r="2.6"/><circle cx="86" cy="150" r="1.8"/><circle cx="104" cy="122" r="3"/></g><polyline points="72,100 104,122 118,92 132,138 86,150" fill="none" stroke="#e3b494" stroke-width="1.2" opacity=".7"/></svg>
     <div class="price-block reveal">
       <span class="price" id="priceMain">24 часа бесплатно</span>
       <p class="under" id="priceUnder">затем 990 ₽ в месяц для новых участниц</p>
@@ -1096,15 +1119,15 @@ ym(113810737, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
       }).join('');
       // Напоминание, что расклад именно на этот месяц - не на всех карточках
       // подряд (иначе мозолит глаз), а через одну.
-      var nextMonthNote = (idx===0 || idx===2)
+      var nextMonthNote = (idx===0)
         ? '<p class="next-note">В следующем месяце расклад может измениться - вернитесь на страницу и пересчитайте заново.</p>'
         : '';
       card.innerHTML =
         '<div class="sph-eyebrow">'+res.eyebrow+'</div>' +
         '<h3>'+res.headline+'</h3>' +
-        '<p class="scenario">'+res.scenario+'</p>' +
         '<div class="dates">'+datesHtml+'</div>' +
         '<p class="action"><b>Микродействие:</b> '+res.micro+'</p>' +
+        '<details class="more"><summary>Подробнее о месяце ▾</summary><p class="scenario">'+res.scenario+'</p></details>' +
         nextMonthNote;
       grid.appendChild(card);
     });
@@ -1140,7 +1163,7 @@ ym(113810737, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     if ('IntersectionObserver' in window){
       new IntersectionObserver(function(entries){
         entries.forEach(function(entry){ pastPrice = entry.boundingClientRect.top < 0; applyStickyState(); });
-      }, {threshold:0}).observe(document.getElementById('price'));
+      }, {threshold:0}).observe(document.getElementById('bridge'));
       // финальный блок уже виден - убрать плавающий дубль CTA
       new IntersectionObserver(function(entries){
         entries.forEach(function(entry){ reachedEnd = entry.isIntersecting; applyStickyState(); });
